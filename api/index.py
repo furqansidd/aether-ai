@@ -110,7 +110,7 @@ def get_pandas_agent(df: pd.DataFrame, chat_history: list = None):
         agent_type="openai-tools",
         allow_dangerous_code=True,
         handle_parsing_errors=True,
-        max_iterations=5
+        max_iterations=10
     )
     return agent
 
@@ -439,4 +439,6 @@ async def delete_dataset(file_path: str, user = Depends(get_current_user)):
 
 if __name__ == "__main__":
     import uvicorn
+import utils.transport
+import utils.session
     uvicorn.run(app, host="0.0.0.0", port=8000)
